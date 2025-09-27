@@ -16,6 +16,25 @@ services:
       - rabbitmq-lib:/var/lib/rabbitmq
       - rabbitmq-log:/var/log/rabbitmq
 
+  message-provider:
+    container_name: message-provider
+    build:
+      context: ./message-provider-consumer/message-provider
+    env_file:
+      - .env
+    depends_on:
+      - rabbitmq
+      - message-consumer
+
+  message-consumer:
+    container_name: message-consumer
+    build:
+      context: ./message-provider-consumer/message-receiver
+    env_file:
+      - .env
+    depends_on:
+      - rabbitmq
+
 configs:
   rabbitmq-plugins:
     content: "[rabbitmq_management]."
