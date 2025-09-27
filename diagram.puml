@@ -1,0 +1,13 @@
+@startuml
+actor Emisor as E
+actor Receptor as R
+
+rectangle "RabbitMQ\n(Contenedor rabbitmq-alpine)" as RMQ {
+}
+
+E -> RMQ : Envía mensaje
+RMQ -> R : Entrega mensaje
+R -> R : Imprime mensaje
+
+
+@enduml
