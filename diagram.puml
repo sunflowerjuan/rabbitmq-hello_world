@@ -1,13 +1,10 @@
 @startuml
-actor Emisor as E
-actor Receptor as R
-
-rectangle "RabbitMQ\n(Contenedor rabbitmq-alpine)" as RMQ {
-}
+node "Send.py\n(Contenedor Python-slim )" as E
+node "RabbitMQ\n(Contenedor rabbitmq-alpine)" as RMQ
+node "receive.py\n(Contenedor Python-slim )" as R
 
 E -> RMQ : Envía mensaje
 RMQ -> R : Entrega mensaje
 R -> R : Imprime mensaje
-
 
 @enduml
